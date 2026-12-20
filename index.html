@@ -73,9 +73,11 @@ h1 span { display: block; color: var(--sky); margin-top: 10px; }
 .pair div { display: grid; gap: 8px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--mist); }
 .dots { display: block; width: 100%; max-width: 124px; }
 .sealrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; align-self: start; }
-.seal { width: 82px; height: 82px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: #f5ca87; border: 1px solid currentColor; box-shadow: 0 0 0 4px var(--ink-2), 0 0 0 5px #d7b57a, 0 0 0 9px rgba(245, 202, 135, .07); }
-.seal span { font: 600 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; text-transform: uppercase; }
-.seal b { font: 400 32px/1.06 Georgia, "Times New Roman", serif; letter-spacing: -1.4px; }
+.seal { position: relative; width: 82px; height: 82px; display: grid; place-content: center; text-align: center; color: #f5ca87; }
+.seal::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor; box-shadow: 0 0 0 4px var(--ink-2), 0 0 0 5px #d7b57a, 0 0 0 9px rgba(245, 202, 135, .07); }
+.seal span { font: 650 11px/1.3 var(--sans); letter-spacing: 2px; text-transform: uppercase; }
+.seal b { font: 620 32px/1.06 var(--sans); letter-spacing: -.0325em; font-variant-numeric: tabular-nums; }
+.seal canvas { display: none; }
 .mtl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; align-self: center; }
 .mtl::before { content: ""; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: #7f9bbb; }
 .mtl li { display: grid; gap: 6px; position: relative; }
@@ -397,8 +399,10 @@ footer a { display: inline-block; padding-block: 4px; }
   .mv:hover, .offer:hover { transform: translateY(-5px); border-color: #7f9bbb; }
   .game img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
   .game:hover img { transform: scale(1.04); }
-  .motion .seal { transform: scale(0) rotate(-40deg); transition: transform .8s 1.1s cubic-bezier(.2, 1.5, .4, 1); }
-  .motion .hero.in .seal { transform: none; }
+  .seal canvas { display: block; position: absolute; width: 175.61%; height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .seal::before { opacity: var(--ring-opacity, 1); }
+  .seal span { position: relative; opacity: var(--label-opacity, 1); }
+  .seal b { position: relative; mask-image: var(--number-mask, none); }
   .motion .mtl::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s 1.3s ease; }
   .motion .hero.in .mtl::before, .motion .mile.in .mtl::before { transform: none; }
   .motion .mtl li:last-child i { transform: scale(0); transition: transform .5s 2.4s cubic-bezier(.2, 1.6, .4, 1); }
@@ -776,6 +780,187 @@ footer a { display: inline-block; padding-block: 4px; }
       }, 900);
     });
   });
+
+  /* The Golden Spoke wheel reveals the existing text. Without motion or canvas
+     support the complete seal is already present in the document. */
+  function animateSeal(seal) {
+    const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!seal || !preference.matches || !window.CSS ||
+        !CSS.supports('mask-image', 'linear-gradient(to right, black, transparent)')) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 432;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(3, 0, 0, 3, 216, 216);
+    const duration = 4600; // Half the playback speed of the 2.3-second study.
+    const earliestStart = performance.now() + 1100; // Match the intro's stagger.
+    const tau = 2 * Math.PI, count = 14;
+    const dark = '#781c15', red = '#de5330', edge = '#ffba6d', tire = '#473634';
+    const mix = (a, b, t) => a + (b - a) * t;
+    const step = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+    const ease = (t, a, b) => { const u = step(t, a, b); return u * u * (3 - 2 * u); };
+
+    function gradient(x0, y0, x1, y1, colors) {
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+      return g;
+    }
+    function brass(r) {
+      return gradient(-r, -r, r, r, ['#b47a33', '#ffe5a6', '#ca8938', '#fff1bf', '#c28737', '#80501e']);
+    }
+    function circle(r, fill, stroke, width = 1, x = 0, y = 0) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, tau);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+    }
+    function hub() {
+      circle(9, '#1a1a1a99');
+      circle(8, brass(8), '#674721', .85);
+      circle(6.2, dark, '#ffda87', .6);
+      circle(5, brass(8));
+      circle(2.96, tire, '#613916', .5);
+      circle(1.52, brass(2));
+      circle(.7, '#fff0c8', null, 0, -.6, -.8);
+    }
+    function spoke() {
+      const h = 2.1;
+      ctx.fillStyle = gradient(-h, 0, h, 0, [dark, red, edge, red, dark]);
+      ctx.beginPath();
+      ctx.moveTo(-h * .88, -6);
+      ctx.lineTo(-h * 1.1, -13);
+      ctx.bezierCurveTo(-h, -18, -h * .46, -30, -h * .7, -35);
+      ctx.lineTo(-h * .9, -40);
+      ctx.lineTo(h * .9, -40);
+      ctx.lineTo(h * .7, -35);
+      ctx.bezierCurveTo(h * .46, -30, h, -18, h * 1.1, -13);
+      ctx.lineTo(h * .88, -6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = brass(h * 2);
+      ctx.fillRect(-h * 1.1, -14, h * 2.2, 1.7);
+      ctx.fillStyle = '#ffeabc';
+      ctx.fillRect(-h * 1.1, -14, h * 2.2, .5);
+      ctx.fillStyle = '#f3ba65';
+      ctx.fillRect(-h * .89, -39, h * 1.78, 2.5);
+    }
+    function rim(angle, thin) {
+      ctx.save();
+      const steel = gradient(-27, -40, 29, 43, [tire, edge, tire, '#887555', tire, edge, tire]);
+      const wood = gradient(-28, -37, 30, 44, [dark, red, edge, red, dark]);
+      circle(mix(44.7, 45.5, thin), null, steel, mix(3.2, 1, thin));
+      circle(mix(41, 40.5, thin), null, wood, mix(5.2, 1, thin));
+      ctx.globalAlpha *= 1 - thin;
+      circle(46, null, '#efc481', .7);
+      circle(38.4, null, edge, .85);
+      circle(43.5, null, dark, .92);
+      circle(41.2, null, '#ffe2a0', .85);
+      ctx.rotate(angle);
+      const a = tau / (count * 2);
+      for (let j = 0; j < count; j++) {
+        ctx.rotate(tau / count);
+        if (j % 2 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(38.4 * Math.sin(a), -38.4 * Math.cos(a));
+          ctx.lineTo(43.3 * Math.sin(a), -43.3 * Math.cos(a));
+          ctx.strokeStyle = dark;
+          ctx.lineWidth = .72;
+          ctx.stroke();
+        }
+        circle(1.15, '#674023', null, 0, 0, -41.1);
+        circle(.84, '#ffe4aa', null, 0, -.15, -41.38);
+      }
+      ctx.restore();
+    }
+    function wheel(t) {
+      const turn = tau / 4 * Math.pow(1 - step(t, 0, .33), 3);
+      const lift = 1 - ease(t, .28, .67);
+      const hubScale = 1 - ease(t, .22, .41);
+      ctx.save();
+      ctx.globalAlpha = 1 - ease(t, .60, .8);
+      for (let i = 0; i < count; i++) {
+        const angle = turn + i * tau / count;
+        ctx.save();
+        if (i === 0 || i === count / 2) {
+          ctx.rotate(angle);
+          ctx.globalAlpha *= 1 - ease(t, .19, .31);
+        } else {
+          ctx.rotate(1.6 * (1 - lift));
+          ctx.rotate(angle);
+          ctx.translate(0, -38 * (1 - lift));
+          ctx.scale(1, lift);
+          ctx.globalAlpha *= lift;
+        }
+        spoke();
+        ctx.restore();
+      }
+      rim(turn, ease(t, .26, .71));
+      if (hubScale > .001) {
+        ctx.rotate(turn);
+        ctx.scale(hubScale, hubScale);
+        hub();
+      }
+      ctx.restore();
+    }
+    function coils(t) {
+      const twist = ease(t, .24, .58);
+      ctx.save();
+      ctx.globalAlpha = ease(t, .18, .31) * (1 - ease(t, .405, .54));
+      ctx.lineCap = 'round';
+      ctx.lineWidth = mix(1.65, 1.05, twist);
+      ctx.strokeStyle = '#f5ca87';
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        const x = (9 + side * 7) * twist, y = (7 + side * 6) * twist;
+        for (let i = 0; i <= 96; i++) {
+          const s = i / 96;
+          const angle = tau * (1.08 * s - .53 * twist) + side * tau / 4;
+          const r = mix(34, 5, twist) * (1 - s) + 3;
+          ctx.lineTo(x + Math.cos(angle) * r, y + Math.sin(angle) * r);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Only the canvas moves. A soft mask reveals the same typeset 1% throughout.
+    function paint(t) {
+      ctx.clearRect(-72, -72, 144, 144);
+      if (t < .8) wheel(t);
+      if (t > .18 && t < .54) coils(t);
+      const edge = ease(t, .32, .59) * 165;
+      seal.style.setProperty('--number-mask', edge === 165 ? 'none' :
+        'linear-gradient(to right, black ' + (edge - 65) + '%, transparent ' + edge + '%)');
+      seal.style.setProperty('--label-opacity', ease(t, .49, .65));
+      seal.style.setProperty('--ring-opacity', ease(t, .52, .72));
+    }
+
+    let frame, start;
+    function finish() {
+      cancelAnimationFrame(frame);
+      canvas.remove();
+      for (const name of ['--number-mask', '--label-opacity', '--ring-opacity']) {
+        seal.style.removeProperty(name);
+      }
+      preference.removeEventListener('change', finish);
+    }
+    function tick(now) {
+      const t = Math.max(0, (now - start) / duration);
+      if (t >= 1 || !preference.matches) { finish(); return; }
+      if (t > 0) paint(t);
+      frame = requestAnimationFrame(tick);
+    }
+    preference.addEventListener('change', finish);
+    paint(0);
+    seal.prepend(canvas);
+    onView(seal, function () {
+      if (!canvas.isConnected) return;
+      start = Math.max(earliestStart, performance.now());
+      frame = requestAnimationFrame(tick);
+    });
+  }
+  if (motion) animateSeal($('.seal'));
 })();
 </script>
 </body>
