@@ -19,43 +19,24 @@
 <meta name="twitter:title" content="Shawn Hanna | Program Manager | Internal Product Owner for learning, talent and HR operations">
 <meta name="twitter:description" content="17+ years leading learning, talent and HR operations programs at Wells Fargo and Bank of America, 11+ as product owner of internal tools. I direct AI coding agents and check the work.">
 <title>Shawn Hanna | Program Manager | Internal Product Owner for learning, talent and HR operations</title>
+<link rel="stylesheet" href="shared.css">
 <style>
 /* Home page. Redesign 2026-11-16 to match the case-study pages: dark opening
    band, chapter bar, and interactive figures. Wording is unchanged.
+   Colors, type, links, focus ring, skip link, eyebrow and buttons come from
+   shared.css (loaded first, also used by the resume).
    Every animation and transition sits inside prefers-reduced-motion: no-preference.
    With JavaScript off, every figure shows all of its content. */
-:root {
-  --paper: #f7f9fc; --ink: #172c43; --muted: #536278;
-  --blue: #2855b5; --bright: #285ad7; --line: #c9d4e0;
-  --tint: #e1e9f0; --focus: #bd3c16;
-  /* Shades of the same ink and blue, for dark bands. */
-  --ink-2: #1e3852; --ink-3: #35516f; --sky: #b9cdf5; --mist: #cfdbec;
-  --ring: var(--focus);
-  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --serif: Georgia, "Times New Roman", serif;
-}
-* { box-sizing: border-box; }
 html { scroll-padding-top: 84px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, figure, blockquote, ul, ol { margin: 0; }
 h1, h2, h3 { line-height: 1.12; font-weight: 620; }
 h2 { font-size: 46px; letter-spacing: -1.8px; text-wrap: balance; }
 h3 { font-size: 30px; letter-spacing: -.8px; }
 p + p { margin-top: 18px; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-a:hover { text-decoration-thickness: 2px; }
-button { font: inherit; color: inherit; cursor: pointer; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; border-radius: 2px; }
 main:focus { outline: none; }
-.dark { --ring: #ffb9a3; background: var(--ink); color: white; }
 .wrap { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
-.skip { position: absolute; top: -100px; left: 16px; z-index: 20; background: white; color: var(--ink); padding: 12px 20px; }
-.skip:focus { top: 12px; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .defs { position: absolute; width: 0; height: 0; }
-.eyebrow { font-size: 14px; font-weight: 650; line-height: 1.6; letter-spacing: 1.3px; text-transform: uppercase; color: var(--blue); }
-.dark .eyebrow { color: var(--sky); }
 
 /* Header and opening band */
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 98px; }
@@ -69,21 +50,17 @@ main:focus { outline: none; }
 .hero .eyebrow { margin-bottom: 24px; }
 h1 { max-width: 1100px; font-size: clamp(52px, 4.9vw, 70px); letter-spacing: -3.3px; line-height: 1.035; font-weight: 620; text-wrap: balance; }
 h1 span { display: block; color: var(--sky); margin-top: 10px; }
-.opening { max-width: 990px; margin-top: 28px; font-size: 19px; color: var(--mist); }
+.opening { max-width: 990px; margin-top: 28px; font-size: 19px; color: var(--mist); text-wrap: pretty; }
 .open-to { max-width: 990px; margin-top: 18px; font-size: 18px; color: white; }
 .open-to strong { font-weight: 650; color: var(--sky); }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid var(--blue); border-radius: 3px; font-size: 17px; font-weight: 600; text-decoration: none; color: white; background: var(--blue); }
-.btn:hover { text-decoration: underline; }
-.dark .btn { background: white; color: var(--ink); border-color: white; }
-.dark .btn.ghost { background: transparent; color: white; border-color: #7f9bbb; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 52px; }
 .mv { min-width: 0; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 6px; padding: 26px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; box-shadow: 0 34px 60px -34px rgba(0, 0, 0, .7); }
 .mv .lab { font-size: 14px; font-weight: 650; letter-spacing: 1.3px; text-transform: uppercase; color: var(--sky); }
 .mv .big { font-size: 52px; font-weight: 620; line-height: 1.05; letter-spacing: -1.8px; color: white; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mv .big .arr { color: var(--sky); margin-inline: .12em; }
 .mv .big.sm { font-size: 27px; letter-spacing: -.8px; line-height: 1.12; white-space: normal; }
-.mv .big .pre { font-size: .5em; font-weight: 600; letter-spacing: -.3px; color: var(--mist); margin-right: .15em; }
+.mv .big .pre { font-size: .5em; font-weight: 600; letter-spacing: -.3px; color: var(--mist); margin-right: .45em; }
 .halve { display: grid; gap: 10px; align-self: center; }
 .halve .row { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--mist); }
 .halve i { display: block; height: 16px; width: var(--w); border-radius: 0 3px 3px 0; background: #7f9bbb; transform-origin: 0 50%; }
@@ -96,9 +73,9 @@ h1 span { display: block; color: var(--sky); margin-top: 10px; }
 .pair div { display: grid; gap: 8px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--mist); }
 .dots { display: block; width: 100%; max-width: 124px; }
 .sealrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; align-self: start; }
-.seal { width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: #fff6dc; border: 2px solid #a17b27; box-shadow: inset 0 0 0 5px white; color: #5c4106; }
-.seal span { font-size: 12px; font-weight: 650; letter-spacing: 1.5px; text-transform: uppercase; }
-.seal b { font-size: 30px; font-weight: 620; line-height: 1; letter-spacing: -1px; }
+.seal { width: 82px; height: 82px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: #f5ca87; border: 1px solid currentColor; box-shadow: 0 0 0 4px var(--ink-2), 0 0 0 5px #d7b57a, 0 0 0 9px rgba(245, 202, 135, .07); }
+.seal span { font: 600 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; text-transform: uppercase; }
+.seal b { font: 400 32px/1.06 Georgia, "Times New Roman", serif; letter-spacing: -1.4px; }
 .mtl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; align-self: center; }
 .mtl::before { content: ""; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: #7f9bbb; }
 .mtl li { display: grid; gap: 6px; position: relative; }
@@ -150,10 +127,40 @@ h1 span { display: block; color: var(--sky); margin-top: 10px; }
 .steps .time { color: var(--sky); font-size: 14px; line-height: 1.45; letter-spacing: .6px; font-weight: 700; text-transform: uppercase; padding-top: 15px; }
 .steps .task { display: block; border-left: 2px solid #7f9bbb; padding: 12px 0 12px 22px; font-size: 16px; line-height: 1.5; color: var(--mist); }
 .steps .task strong { display: block; color: white; font-size: 19px; margin-bottom: 2px; font-weight: 600; }
+.checks .task { position: relative; }
+.checks .tick { position: absolute; left: -10px; top: 13px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 2px solid var(--sky); display: grid; place-items: center; }
+.checks .tick svg { width: 14px; height: 14px; }
+.checks .tick path { fill: none; stroke: white; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; }
+.checks li:last-child { background: rgba(185, 205, 245, .16); }
+.checks li:last-child .tick { background: var(--sky); }
+.checks li:last-child .tick path { stroke: var(--ink); }
 .steps .dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: white; box-shadow: 0 0 0 5px rgba(185, 205, 245, .35); opacity: 0; pointer-events: none; }
+
+/* Analyst Tracking Tool figure: users drawn to scale, on a light panel so it does not echo the dark recruiting panel */
+.att { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
+.att figcaption { font-size: 18px; line-height: 1.5; color: var(--ink); margin-bottom: 22px; }
+.scale { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; }
+.scale svg { display: block; width: 100%; }
+.scale .big-sq { fill: #d5e0f3; stroke: #9fb4dc; stroke-width: 1; }
+.scale .small-sq { fill: var(--blue); }
+.scale dl { margin: 0; display: grid; gap: 18px; }
+.scale dt { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; line-height: 1.3; color: var(--ink); }
+.scale dt i { flex: none; width: 14px; height: 14px; border-radius: 2px; background: var(--blue); }
+.scale dt i.light { background: #d5e0f3; border: 1px solid #9fb4dc; }
+.scale dd { margin: 4px 0 0 24px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 1100px) { .scale { grid-template-columns: 150px minmax(0, 1fr); gap: 22px; } }
+@media (max-width: 900px) { .scale { grid-template-columns: 1fr; } .scale svg { max-width: 200px; } }
+@media (max-width: 600px) { .att { padding: 20px 18px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .motion .scale .big-sq { transform-box: fill-box; transform-origin: 0 100%; transform: scale(0.1085); transition: transform 1.6s .35s cubic-bezier(.2, .7, .2, 1); }
+  .motion .att.in .scale .big-sq { transform: none; }
+}
 
 /* Career stories */
 .story-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; margin-top: 64px; }
+.story-grid.more { margin-top: 28px; }
+.section-head .career-intro { max-width: 900px; margin-top: 20px; font-size: 21px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 600px) { .section-head .career-intro { font-size: 19px; } .story-grid.more { margin-top: 20px; } }
 .card { display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 3px; padding: 30px 32px 32px; }
 .card .figs, .card .shrink { margin-top: auto; }
 .card > p:last-of-type { margin-bottom: 28px; }
@@ -163,7 +170,10 @@ h1 span { display: block; color: var(--sky); margin-top: 10px; }
 .shrink { padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .shrink .row { display: grid; grid-template-columns: 112px 1fr 132px; gap: 14px; align-items: center; font-size: 16px; line-height: 1.3; color: var(--muted); }
 .shrink i { display: block; height: 22px; width: var(--w); border-radius: 0 3px 3px 0; background: #9fb1c6; transform-origin: 0 50%; }
-.shrink .after i { background: var(--bright); }
+.shrink .wk { display: flex; gap: 5px; background: none; border-radius: 0; }
+.shrink .wk s { flex: 1; height: 22px; border-radius: 3px; background: #9fb1c6; transform-origin: 0 50%; }
+.shrink .after .wk s { background: var(--bright); }
+.shrink .after .wk s.go { opacity: 0; transform: scaleX(0); }
 .shrink b { font-weight: 650; color: var(--ink); }
 .boa-row, .watt-row { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); }
 .pullquote { padding-left: 28px; border-left: 3px solid var(--bright); }
@@ -245,6 +255,28 @@ footer { padding-block: 26px; font-size: 16px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
 footer a { display: inline-block; padding-block: 4px; }
 
+/* Opening band: on wide screens the selected results sit beside the intro */
+.results { margin-top: 52px; }
+.results .trio { margin-top: 0; }
+@media (max-width: 600px) { .results { margin-top: 36px; } }
+@media (min-width: 1101px) {
+  .hero-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .hero-split .results { margin-top: 0; }
+  .hero-split .trio { grid-template-columns: 1fr; gap: 14px; }
+  .hero-split .mv { grid-template-columns: minmax(0, 1fr) 176px; grid-template-rows: auto auto 1fr; gap: 4px 22px; padding: 18px 22px; align-items: start; }
+  .hero-split .mv .lab { grid-column: 1; grid-row: 1; }
+  .hero-split .mv .big { grid-column: 1; grid-row: 2; margin-top: 4px; font-size: 40px; letter-spacing: -1.3px; }
+  .hero-split .mv .big.sm { font-size: 26px; letter-spacing: -.7px; }
+  .hero-split .mv .cap { grid-column: 1; grid-row: 3; font-size: 15.5px; line-height: 1.45; margin-top: 6px; }
+  .hero-split .sealrow { display: contents; }
+  .hero-split .pair, .hero-split .halve, .hero-split .seal { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .hero-split .seal { justify-self: center; }
+  .hero-split .pair { gap: 14px; }
+  .hero-split .pair div { font-size: 14px; }
+  .hero-split .dots { max-width: 80px; }
+  .hero-split .halve .row { grid-template-columns: 1fr; gap: 4px; font-size: 14px; }
+}
+
 @media (max-width: 1100px) {
   .wrap { width: calc(100% - 64px); }
   .feature-row, .games-intro { gap: 36px; }
@@ -283,7 +315,7 @@ footer a { display: inline-block; padding-block: 4px; }
   html { scroll-padding-top: 70px; }
   .nav { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding-block: 18px 8px; min-height: 108px; }
   .brand { font-size: 22px; }
-  .nav nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; column-gap: 8px; font-size: 15px; }
+  .nav nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; column-gap: 8px; font-size: 14px; }
   .nav nav a { white-space: nowrap; }
   .hero { padding-block: 22px 52px; }
   .hero .eyebrow { letter-spacing: .9px; margin-bottom: 20px; }
@@ -291,7 +323,9 @@ footer a { display: inline-block; padding-block: 4px; }
   h1 span { margin-top: 8px; }
   .opening { margin-top: 22px; font-size: 18px; }
   .trio { margin-top: 36px; }
-  .chapters .wrap { gap: 0 20px; min-height: 52px; }
+  /* Phones: smaller labels spread edge to edge, so all four fit (Dec 20). */
+  .chapters .wrap { justify-content: space-between; gap: 0 10px; min-height: 52px; }
+  .chapters a { font-size: 15px; }
   .chapters a span { display: none; }
   .section { padding-block: 56px; }
   .section-head { margin-bottom: 30px; }
@@ -302,6 +336,7 @@ footer a { display: inline-block; padding-block: 4px; }
   .outcomes strong { font-size: 29px; letter-spacing: -.9px; }
   .steps { padding: 20px 18px; }
   .steps li, .steps .step-btn { grid-template-columns: 84px 1fr; gap: 14px; }
+  .steps.checks .task { padding-left: 24px; }
   .steps .task { padding-left: 15px; }
   .steps .task strong { font-size: 17px; }
   .story-grid { margin-top: 40px; gap: 20px; }
@@ -341,7 +376,7 @@ footer a { display: inline-block; padding-block: 4px; }
   .mv .big { font-size: 40px; }
   .mv .big.sm { font-size: 24px; }
   .sealrow { gap: 12px; }
-  .seal { width: 80px; height: 80px; }
+  .seal { width: 72px; height: 72px; }
   .steps { padding: 18px 14px; }
 }
 
@@ -355,8 +390,8 @@ footer a { display: inline-block; padding-block: 4px; }
   .motion .reveal.in { opacity: 1; transform: none; }
   .motion .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--d, 0) * 110ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  .btn, .game a, .steps .step-btn, .steps li { transition: background-color .25s, color .2s, border-color .2s, transform .2s; }
-  .btn:active, .game a:active { transform: translateY(1px) scale(.98); }
+  .game a, .steps .step-btn, .steps li { transition: background-color .25s, color .2s, border-color .2s, transform .2s; }
+  .game a:active { transform: translateY(1px) scale(.98); }
   .card, .game, .phase-get, .offer, .mv { transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s; }
   .card:hover, .game:hover, .phase-get:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -24px rgba(23, 44, 67, .5); }
   .mv:hover, .offer:hover { transform: translateY(-5px); border-color: #7f9bbb; }
@@ -372,21 +407,28 @@ footer a { display: inline-block; padding-block: 4px; }
   .motion .halve .after i { transition-delay: 1.6s; }
   .motion .hero.in .halve i { transform: none; }
   .steps .dot { transition: transform .6s cubic-bezier(.5, 0, .2, 1), opacity .3s; }
-  .motion .shrink i { transform: scaleX(0); transition: transform 1s .2s cubic-bezier(.3, 0, .2, 1); }
-  .motion .shrink .after i { transition-delay: 1.1s; }
-  .motion .shrink.in i { transform: none; }
-  .motion .phases::before { transform: scaleX(0); transition: transform 1.4s .1s ease; }
-  .motion .phases.in::before { transform: none; }
+  .motion .shrink .after .wk s.go { opacity: 1; transform: none; transition: transform .45s cubic-bezier(.5, 0, .2, 1), opacity .45s; transition-delay: calc(.6s + var(--k) * 320ms); }
+  .motion .shrink.in .after .wk s.go { opacity: 0; transform: scaleX(0); }
+  .motion .checks .tick { border-color: #7f9bbb; transition: border-color .3s, background-color .5s; transition-delay: calc(.8s + var(--i) * 650ms); }
+  .motion .checks .tick path { stroke-dashoffset: 16; transition: stroke-dashoffset .45s ease; transition-delay: calc(.8s + var(--i) * 650ms); }
+  .motion .checks.in .tick { border-color: var(--sky); }
+  .motion .checks.in .tick path { stroke-dashoffset: 0; }
+  .motion .checks li:last-child { background: transparent; transition: background-color .6s; transition-delay: 3.4s; }
+  .motion .checks li:last-child .tick { background: var(--ink); }
+  .motion .checks.in li:last-child { background: rgba(185, 205, 245, .16); }
+  .motion .checks.in li:last-child .tick { background: var(--sky); }
   .motion .tally li { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .5s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 260ms); }
   .motion .tally.in li { opacity: 1; transform: none; }
-}
-@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .motion .phases::before { transform: scaleY(0); }
-  .motion .phases.in::before { transform: none; }
 }
 @media print {
   .chapters { position: static; }
   .reveal, .rise, .tally li { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+@media (max-width: 379px) {
+  .nav nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 16px; }
+  /* Narrow phones: 14px labels; on the narrowest screens the bar wraps instead of cutting off Contact. */
+  .chapters .wrap { flex-wrap: wrap; column-gap: 8px; }
+  .chapters a { font-size: 14px; }
 }
 </style>
 </head>
@@ -397,33 +439,39 @@ footer a { display: inline-block; padding-block: 4px; }
 <pattern id="dot-before" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".36" fill="#9fb1c6"/></pattern>
 <pattern id="dot-after" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".36" fill="#b9cdf5"/></pattern>
 </defs></svg>
-<div class="dark"><header class="wrap nav"><a class="brand" href="#">Shawn Hanna</a><nav aria-label="Main"><a href="#career">Career</a><a href="#work">AI work</a><a href="#approach">Approach</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/sghsf">LinkedIn</a></nav></header></div>
+<div class="dark"><header class="wrap nav"><a class="brand" href="#">Shawn Hanna</a><nav aria-label="Main"><a href="#career">Experience</a><a href="#work">AI projects</a><a href="#approach">How I work</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/sghsf">LinkedIn</a></nav></header></div>
 <main id="main" tabindex="-1">
 
-<section class="hero dark watch"><div class="wrap">
+<section class="hero dark watch"><div class="wrap hero-split">
+<div class="intro">
 <p class="eyebrow rise" style="--d:0">Program Manager | Internal Product Owner | San Francisco</p>
-<h1 class="rise" style="--d:1">I make systems work for the people who use them.</h1>
-<p class="opening rise" style="--d:2">17+ years leading learning, talent and HR operations programs at Wells Fargo and Bank of America, 11+ of them as product owner of internal tools. Now I direct AI coding agents, and I check their work before it ships.</p>
+<h1 class="rise" style="--d:1">Programs that run. <span>Tools people use.</span></h1>
+<p class="opening rise" style="--d:2">At Wells Fargo I was a strategic advisor and acting chief of staff to senior learning leaders, and when a process wasn't working, I built the tool that fixed it. Now I direct AI coding agents, and I check their work before it ships.</p>
 <p class="open-to rise" style="--d:3"><strong>Open to</strong> full-time and contract roles, remote or hybrid in San Francisco.</p>
 <div class="cta rise" style="--d:4"><a class="btn" href="resume.html">View resume</a><a class="btn ghost" href="https://www.linkedin.com/in/sghsf">Connect on LinkedIn <span aria-hidden="true">&nbsp;&nearr;</span></a></div>
+</div>
+<div class="results" role="group" aria-label="Selected results at Wells Fargo">
+<p class="eyebrow trio-head rise" style="--d:5">Selected results / Wells Fargo</p>
 <div class="trio">
-<figure class="mv rise" style="--d:5"><p class="lab">Adoption</p><p class="big">24%<span class="arr" aria-hidden="true">&rarr;</span><span data-count="89" data-from="24">89</span>%</p><div class="pair" aria-hidden="true"><div><svg class="dots" viewBox="0 0 10 10"><rect width="10" height="10" fill="url(#dot-off)"/><rect width="10" height="2" fill="url(#dot-before)"/><rect y="2" width="4" height="1" fill="url(#dot-before)"/></svg>Before</div><div><svg class="dots" viewBox="0 0 10 10" data-dots><rect width="10" height="10" fill="url(#dot-off)"/><rect class="rows" width="10" height="8" fill="url(#dot-after)"/><rect class="part" y="8" width="9" height="1" fill="url(#dot-after)"/></svg>After</div></div><p class="cap">adoption of the Wholesale Analyst Tracking Tool, a Wells Fargo system I owned, after a rebuild I directed around what its users needed</p></figure>
+<figure class="mv rise" style="--d:5"><p class="lab">Adoption</p><p class="big">24%<span class="arr" aria-hidden="true">&rarr;</span><span data-count="89" data-from="24">89</span>%</p><div class="pair" aria-hidden="true"><div><svg class="dots" viewBox="0 0 10 10"><rect width="10" height="10" fill="url(#dot-off)"/><rect width="10" height="2" fill="url(#dot-before)"/><rect y="2" width="4" height="1" fill="url(#dot-before)"/></svg>Before</div><div><svg class="dots" viewBox="0 0 10 10" data-dots><rect width="10" height="10" fill="url(#dot-off)"/><rect class="rows" width="10" height="8" fill="url(#dot-after)"/><rect class="part" y="8" width="9" height="1" fill="url(#dot-after)"/></svg>After</div></div><p class="cap">adoption of the Analyst Tracking Tool, a Wells Fargo system I owned, after a rebuild I directed around what its users needed</p></figure>
 <figure class="mv rise" style="--d:6"><p class="lab">Recognition</p><div class="sealrow"><div class="seal" aria-hidden="true"><span>Top</span><b>1%</b></div><p class="big sm">Golden Spoke Award</p></div><p class="cap">Top 1% recognition at Wells Fargo, for an executive data visualization tool supporting succession planning for nearly 3,000 leaders</p></figure>
 <figure class="mv rise" style="--d:7"><p class="lab">Time-to-hire</p><p class="big"><span class="pre">Nearly</span><span data-count="50">50</span>%</p><div class="halve" aria-hidden="true"><div class="row"><span>Before</span><i style="--w:100%"></i></div><div class="row after"><span>With the tool</span><i style="--w:52%"></i></div></div><p class="cap">drop in time-to-hire for the roles using a recruiting handoff tool I built at Wells Fargo</p></figure>
 </div>
+</div>
 </div></section>
 
-<nav class="chapters" aria-label="On this page"><div class="wrap"><a href="#career"><span>01</span>Career</a><a href="#work"><span>02</span>AI work</a><a href="#approach"><span>03</span>Approach</a><a href="#contact"><span>04</span>Contact</a></div><i class="bar" aria-hidden="true"></i></nav>
+<nav class="chapters" aria-label="On this page"><div class="wrap"><a href="#career"><span>01</span>Experience</a><a href="#work"><span>02</span>AI projects</a><a href="#approach"><span>03</span>How I work</a><a href="#contact"><span>04</span>Contact</a></div><i class="bar" aria-hidden="true"></i></nav>
 
 <section class="section white" id="career" aria-labelledby="career-title"><div class="wrap">
 <div class="section-head">
-<p class="kicker"><span class="no">01</span><span class="pill">Career</span></p>
-<h2 id="career-title">At Wells Fargo and Bank of America</h2>
+<p class="kicker"><span class="no">01</span><span class="pill">Experience</span></p>
+<h2 id="career-title">Where I can step in</h2>
+<p class="career-intro">I bring 17+ years in program management, including 11+ as a product owner of internal tools. My work at Wells Fargo and Bank of America spanned learning, talent and recruiting.</p>
 </div>
 <article class="feature-row">
 <div class="story reveal">
 <p class="eyebrow">Wells Fargo | Technology enablement</p>
-<h3>Recruiting around the clock</h3>
+<h3>Keep recruiting moving across time zones</h3>
 <p>Our recruiting system let only one person own and edit a requisition, so teams in the US and the Philippines could not share the work. I built an online tool that let them pass it back and forth: the team in the Philippines completed work such as resume screening overnight, and the US owner entered it the next morning.</p>
 <p>It worked, and hiring demand was high: within 30 days the number of roles worked through the tool doubled.</p>
 <div class="outcomes">
@@ -443,39 +491,46 @@ footer a { display: inline-block; padding-block: 4px; }
 <article class="feature-row watt-row">
 <div class="story reveal">
 <p class="eyebrow">Wells Fargo | Product owner, 2009 to 2015</p>
-<h3>Wholesale Analyst Tracking Tool</h3>
+<h3>Make a tool worth adopting</h3>
 <p>I owned the internal system that tracked analysts through Wholesale Banking credit training programs. I started with the people using it: interviews with managers, program directors' needs, personas and journey maps. What they told me became requirements, then prototypes they tested.</p>
 <p>I owned the roadmap of planned releases and the issue backlog the IT team worked through, and directed a rebuild of over 80% of the tool around what users needed. Managers got one dashboard showing each analyst's progress, and I delivered the training and wrote the SOPs.</p>
 <div class="outcomes">
-<p><strong>24%<span class="arr" aria-hidden="true">&rarr;</span><span class="sr-only">to </span>89%</strong>Adoption of the tool</p>
 <p><strong>23%<span class="arr" aria-hidden="true">&rarr;</span><span class="sr-only">to </span>87%</strong>Analyst on-time completion in the credit training programs it supported</p>
 <p><strong>90%</strong>Less manual reporting time for regional program managers</p>
 </div>
 <a class="btn case-link" href="case/watt.html">Read the full case study <span aria-hidden="true">&rarr;</span></a>
 </div>
-<figure class="steps reveal" style="--d:2" data-steps>
-<figcaption>From what users said to what they used: how I ran the tool's releases.</figcaption>
-<ol>
-<li><span class="time">Listen</span><span class="task"><strong>Managers and program directors</strong>Interviews, personas and journey maps turned their needs into requirements.</span></li>
-<li><span class="time">Test</span><span class="task"><strong>Users</strong>Tried lo-fi and hi-fi prototypes as the work went on.</span></li>
-<li><span class="time">Release</span><span class="task"><strong>Roadmap and backlog</strong>I owned the planned releases and the issues IT worked through.</span></li>
-<li><span class="time">Adopt</span><span class="task"><strong>Training and SOPs</strong>I trained users and wrote SOPs so the team could run it without me.</span></li>
-</ol>
+<figure class="att reveal" style="--d:2">
+<figcaption>Who used the tool: I scaled it from 20 users to 1,700+. The squares are drawn to scale.</figcaption>
+<div class="scale"><svg viewBox="0 0 201 201" aria-hidden="true" focusable="false"><rect class="big-sq" x=".5" y=".5" width="200" height="200"/><rect class="small-sq" x=".5" y="178.8" width="21.7" height="21.7"/></svg><dl><div><dt><i aria-hidden="true"></i>20 users</dt><dd>The first users: the training team, program managers and support staff.</dd></div><div><dt><i class="light" aria-hidden="true"></i>1,700+ users</dt><dd>Including the managers, assistant managers and delegates for each analyst.</dd></div></dl></div>
 </figure>
 </article>
 <div class="story-grid">
 <article class="story card reveal">
 <p class="eyebrow">Wells Fargo</p>
-<h3>Prioritizing the HR PMO portfolio: a month down to a week</h3>
+<h3>From a month to a week</h3>
 <p>The Chief Learning Officer volunteered me to the HR PMO to rebuild its prioritization process. I built the online tool and refined it through 900+ updates over two years. I taught the HR PMO team to use the tool with standard operating procedures, online how-to guides and videos.</p>
 <p>Prioritizing the PMO's portfolio used to take a month; with the tool it took a week, because stakeholders could have faster conversations. Over two years more than 200 large initiatives went through the tool, $100M in annual initiatives. Later, the tool helped IT define requirements for the bank's enterprise PMO system.</p>
-<div class="shrink watch" aria-hidden="true"><div class="row"><span>Before</span><i style="--w:100%"></i><b>A month</b></div><div class="row after"><span>With the tool</span><i style="--w:23%"></i><b>A week</b></div></div>
+<div class="shrink watch" aria-hidden="true"><div class="row"><span>Before</span><i class="wk" style="--w:100%"><s></s><s></s><s></s><s></s></i><b>A month</b></div><div class="row after"><span>With the tool</span><i class="wk" style="--w:100%"><s></s><s class="go" style="--k:2"></s><s class="go" style="--k:1"></s><s class="go" style="--k:0"></s></i><b>A week</b></div></div>
 </article>
 <article class="story card reveal" style="--d:1">
 <p class="eyebrow">Wells Fargo</p>
 <h3>A system switch with nothing lost</h3>
 <p>When recruiting moved to a new system, 20,000+ open requisitions were in flight. I built the tracking solution the 18-day cutover ran on, and 50 analysts carried every requisition across. All of them were preserved.</p>
 <ul class="figs" aria-hidden="true"><li><b><span data-count="20000">20,000</span>+</b>open requisitions</li><li><b>18-day</b>cutover</li><li><b>50</b>analysts</li></ul>
+</article>
+</div>
+<div class="story-grid more">
+<article class="story card reveal">
+<p class="eyebrow">Wells Fargo / Program leadership</p>
+<h3>Help leaders decide what comes first</h3>
+<p>I facilitated 100+ weekly meetings where the Chief Learning Officer and her five direct reports set priorities across 1,000+ learning programs.</p>
+<p>When the group disagreed, I summarized the competing views. As leaders made decisions, I updated the priorities on screen and captured the follow-up work.</p>
+</article>
+<article class="story card reveal" style="--d:1" id="recognition">
+<p class="eyebrow">Wells Fargo / Succession planning</p>
+<h3>Golden Spoke Award</h3>
+<p>I was the product owner for a visualization that helped executives plan succession for nearly 3,000 leaders. A colleague built the visualization. I received the bank’s Golden Spoke Award for the project.</p>
 </article>
 </div>
 <div class="feature-row boa-row">
@@ -506,7 +561,7 @@ footer a { display: inline-block; padding-block: 4px; }
 <section class="work section" id="work" aria-labelledby="work-title"><div class="wrap">
 <div class="section-head">
 <p class="kicker"><span class="no">02</span><span class="pill">Since spring 2026</span></p>
-<h2 id="work-title">Real work with AI tools</h2>
+<h2 id="work-title">How I check AI’s work</h2>
 </div>
 <div class="mile-row">
 <p class="lead reveal">I started directing AI coding agents in spring 2026. My first AI-built app, a card game for my mother, followed on September 17. Ten days later an outside open-source project merged three fixes I had submitted, unchanged.</p>
@@ -536,13 +591,13 @@ footer a { display: inline-block; padding-block: 4px; }
 <a class="btn" href="case/ai-team.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
 <p class="also-link"><a href="duet/">See the three-agent system that runs my job search <span aria-hidden="true">&rarr;</span></a></p>
 </div>
-<figure class="steps reveal" style="--d:2" data-steps>
+<figure class="steps checks reveal" style="--d:2">
 <figcaption>Each tool gets the work it does best, a second AI checks the first, and I make the final call.</figcaption>
 <ol>
-<li><span class="time">Research</span><span class="task"><strong>Antigravity</strong>Web research, first-pass bug hunting, and simple drafts.</span></li>
-<li><span class="time">Build</span><span class="task"><strong>Codex</strong>The long, heavy work: code, browser tasks, and fixes.</span></li>
-<li><span class="time">Check</span><span class="task"><strong>Claude</strong>Reviews the work, and writes anything a person will read.</span></li>
-<li><span class="time">Decide</span><span class="task"><strong>Me</strong>The tools propose, check, and argue. I decide what ships.</span></li>
+<li style="--i:0"><span class="time">Research</span><span class="task"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3L12.6 5"/></svg></span><strong>Antigravity</strong>Web research, first-pass bug hunting, and simple drafts.</span></li>
+<li style="--i:1"><span class="time">Build</span><span class="task"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3L12.6 5"/></svg></span><strong>Codex</strong>The long, heavy work: code, browser tasks, and fixes.</span></li>
+<li style="--i:2"><span class="time">Check</span><span class="task"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3L12.6 5"/></svg></span><strong>Claude</strong>Reviews the work, and writes anything a person will read.</span></li>
+<li style="--i:3"><span class="time">Decide</span><span class="task"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3L12.6 5"/></svg></span><strong>Me</strong>The tools propose, check, and argue. I decide what ships.</span></li>
 </ol>
 </figure>
 </article>
@@ -579,8 +634,8 @@ footer a { display: inline-block; padding-block: 4px; }
 <span class="index" aria-hidden="true">04</span>
 <div class="story">
 <h3>The missing flight voucher</h3>
-<p>My mother could not find an airline voucher in an inbox of 211,962 messages that also held family estate records. Before any bulk action I set rules to protect those records. Applying the rules turned up 192 estate emails that earlier deletions had already sent to Trash, and I had all 192 restored. Then I directed an AI agent through reviewed batches: 206,531 messages moved to Trash, with every move confirmed in Gmail's own history and the protected mail checked unchanged afterward.</p>
-<ol class="tally watch" aria-hidden="true"><li style="--i:0"><b data-count="211962">211,962</b>messages in the inbox</li><li style="--i:1"><b data-count="192">192</b>estate emails restored</li><li style="--i:2"><b data-count="206531">206,531</b>messages moved to Trash</li></ol>
+<p>My mother could not find an airline voucher in an inbox of 211,962 messages that also held family estate records. Before any bulk action I set rules to protect those records. Applying the protection rules saved 192 estate emails from deletion. Then I directed an AI agent through reviewed batches: 206,531 messages moved to Trash, with the protected mail checked unchanged afterward.</p>
+<ol class="tally watch" aria-hidden="true"><li style="--i:0"><b data-count="211962">211,962</b>messages in the inbox</li><li style="--i:1"><b data-count="192">192</b>estate emails saved</li><li style="--i:2"><b data-count="206531">206,531</b>messages moved to Trash</li></ol>
 </div>
 </article>
 </div></section>
@@ -593,13 +648,13 @@ footer a { display: inline-block; padding-block: 4px; }
 <div class="phases watch">
 <article class="phase reveal"><span class="phase-tag">Step 1</span><h3>Start with the person.</h3><p class="phase-step">Watch the real problem: a card too small to read, a button too easy to miss, a report nobody uses. Turn it into a requirement the finished work can be checked against.</p><div class="phase-get"><span class="phase-cap">IN PRACTICE</span><strong>My mother's games.</strong><p>When her finger drifted while she held a card, slow presses and drift support became a requirement for every game that followed.</p></div></article>
 <article class="phase reveal" style="--d:3"><span class="phase-tag">Step 2</span><h3>Make the options visible.</h3><p class="phase-step">Ask for working alternatives, compare them where they will be used, and keep the reason for the choice.</p><div class="phase-get"><span class="phase-cap">IN PRACTICE</span><strong>Three AI builders.</strong><p>I gave Claude, Codex, and Antigravity the same kind of brief, compared their work at real screen sizes, and kept the strongest.</p></div></article>
-<article class="phase reveal" style="--d:6"><span class="phase-tag">Step 3</span><h3>Check before accepting.</h3><p class="phase-step">A second AI reviews the first. Defects get reproduced and fixed. Humans are always in the loop and participate in testing that cannot be replicated by a machine.</p><div class="phase-get"><span class="phase-cap">IN PRACTICE</span><strong>Three open-source fixes.</strong><p>Claude Code and Codex each checked the other's work. The maintainer merged all three, unchanged.</p></div></article>
+<article class="phase reveal" style="--d:6"><span class="phase-tag">Step 3</span><h3>Check before accepting.</h3><p class="phase-step">A second AI reviews the first. Defects get reproduced and fixed. Humans stay in the loop for testing usability issues that cannot be anticipated, such as finger drift on a touchscreen.</p><div class="phase-get"><span class="phase-cap">IN PRACTICE</span><strong>Three open-source fixes.</strong><p>Claude Code and Codex each checked the other's work. The maintainer merged all three, unchanged.</p></div></article>
 </div>
 </div></section>
 
 <section class="contact dark" id="contact" aria-labelledby="contact-title"><div class="wrap">
 <p class="kicker"><span class="no">04</span><span class="pill">Contact</span></p>
-<h2 id="contact-title">How I can help</h2>
+<h2 id="contact-title">What does your team need to get done?</h2>
 <div class="two-col">
 <div class="offer">
 <h3>If you are hiring</h3>

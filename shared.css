@@ -1,0 +1,39 @@
+/* One stylesheet for the homepage and the web résumé.
+   Taken from the November 16 homepage: its colors, type, buttons, focus ring
+   and motion timing. Each page keeps its own layout rules on top of this.
+   Local option D, December 19, 2026. Not published. */
+:root {
+  --paper: #f7f9fc; --ink: #172c43; --muted: #536278;
+  --blue: #2855b5; --bright: #285ad7; --line: #c9d4e0;
+  --tint: #e1e9f0; --focus: #bd3c16;
+  /* Shades of the same ink and blue, for dark bands. */
+  --ink-2: #1e3852; --ink-3: #35516f; --sky: #b9cdf5; --mist: #cfdbec;
+  --edge: #7f9bbb;
+  --ring: var(--focus);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* The dot texture on dark bands. */
+  --dots: radial-gradient(circle, rgba(185, 205, 245, .26) 1.5px, transparent 1.7px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; border-radius: 2px; }
+.dark { --ring: #ffb9a3; background: var(--ink); color: white; }
+.skip { position: absolute; top: -100px; left: 16px; z-index: 20; background: white; color: var(--ink); padding: 12px 20px; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.eyebrow { font-size: 14px; font-weight: 650; line-height: 1.6; letter-spacing: 1.3px; text-transform: uppercase; color: var(--blue); }
+.dark .eyebrow { color: var(--sky); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid var(--blue); border-radius: 3px; font-size: 17px; font-weight: 600; text-decoration: none; color: white; background: var(--blue); }
+.btn:hover { text-decoration: underline; }
+.dark .btn { background: white; color: var(--ink); border-color: white; }
+.dark .btn.ghost { background: transparent; color: white; border-color: var(--edge); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color .25s, color .2s, border-color .2s, transform .2s; }
+  .btn:active { transform: translateY(1px) scale(.98); }
+}

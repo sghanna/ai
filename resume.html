@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://sghanna.github.io/ai/assets/home/og-home-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>Shawn Hanna | Resume</title>
+<link rel="stylesheet" href="shared.css">
 <style>
-:root { --paper: #f7f9fc; --ink: #172c43; --muted: #536278; --blue: #2855b5; --line: #c9d4e0; --focus: #bd3c16; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
-.skip { position: absolute; top: -100px; left: 16px; background: white; padding: 12px 20px; }
-.skip:focus { top: 12px; }
+/* Colors, type, links, focus ring and skip link come from shared.css (loaded
+   first). The resume keeps its own differences: 17px text, a closer underline,
+   and no thicker underline on hover. */
+body { font-size: 17px; }
+a { text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 1px; }
 .wrap { width: min(880px, calc(100% - 32px)); margin-inline: auto; }
 header.nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; min-height: 88px; }
 .brand { font-size: 22px; font-weight: 650; text-decoration: none; }
@@ -59,6 +59,13 @@ header.nav, header.nav a { color: #fff; } footer, footer a { color: #cfdbec; } h
 @media print { body { background: #fff; } }
 .print-only { display: none; }
 @media print { .print-only { display: inline; } main { border-left: 0; } }
+.expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 18px; list-style: none; padding: 0; margin: 8px 0 14px; }
+.expertise-grid li { margin: 0; padding-left: 12px; position: relative; }
+.expertise-grid li::before { content: "\2022"; position: absolute; left: 0; }
+@media (max-width: 900px) { .expertise-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 901px) { .expertise-grid li.wide { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .expertise-grid { grid-template-columns: 1fr; } }
+@media print { .expertise-grid { gap: 1pt 12pt; margin: 3pt 0 6pt; } .expertise-grid li { margin: 0; } }
 </style>
 </head>
 <body>
@@ -73,74 +80,55 @@ Programs | Workflow Improvement and Adoption | Directing AI coding
 agents since 2026
 </p>
 <h2>Summary</h2>
-<p>Program manager and product owner of internal tools with 25+ years at
-Wells Fargo and Bank of America, serving learning, talent and recruiting
-teams. 17+ years of program management, including 11+ years as a product
-owner of internal tools.</p>
-<p>Senior leaders sent me in when a team’s process was broken or its
-tool had lost support. I listen first, learn the team’s business, build
-something that works, watch people use it, and fix what trips them
-up.</p>
-<p>At Wells Fargo, owned an analyst tracking tool for six years, scaled
-it from 20 to 1,700+ users, and raised adoption from 24% to 89%.
-Facilitated 100+ weekly sessions where the Chief Learning Officer and
-her five direct reports set priorities across 1,000+ learning
-programs.</p>
-<p>Since spring 2026, direct AI coding agents to build tools for the
-people around me, with two AIs checking each other’s work. In September
-2026, an outside open-source project merged all three of my pull
-requests with no changes requested.</p>
+<p>Strategic, high-impact Program Manager and product owner with 17+ years of experience leading enterprise learning, talent and HR operations programs across complex global organizations (Wells Fargo, Bank of America). Proven track record serving as strategic advisor and acting Chief of Staff to senior Learning &amp; Development leaders, architecting portfolio prioritization systems, and driving adoption of internal tools across large user bases. Hands-on AI builder skilled in orchestrating multi-agent AI workflows, independent cross-checking and practical automation to modernize how teams plan, track and report their work.</p>
 <h2>Core Expertise</h2>
-<p>Program management | Product ownership of internal tools | Governance
-and prioritization | Executive facilitation | Workflow improvement |
-System adoption | Requirements, backlog, QA and UAT | Reporting
-automation | Talent, learning and recruiting operations | People
-leadership | Vendor relationships | Risk, dependency and capacity
-planning | SOPs and user guides | Content and brand approvals | SQL and
-data reporting | Directing AI coding agents</p>
+<ul class="expertise-grid">
+<li>Program management</li>
+<li>Governance and prioritization</li>
+<li>Executive facilitation</li>
+<li>Product ownership of internal tools</li>
+<li>Requirements, backlog, QA and UAT</li>
+<li>Risk, dependency and capacity planning</li>
+<li>Workflow improvement</li>
+<li>System adoption</li>
+<li>Reporting automation</li>
+<li>People leadership</li>
+<li>Vendor relationships</li>
+<li>SOPs and user guides</li>
+<li>Content and brand approvals</li>
+<li>SQL and data reporting</li>
+<li>Directing AI coding agents</li>
+<li class="wide">Talent, learning and recruiting operations</li>
+</ul>
 <h2>Professional Experience</h2>
 <h3>Independent AI Projects <span class="dates">Mar 2026 -
 Present</span></h3>
 <ul>
-<li><strong>Open-source fixes merged by an outside project (September
-2026).</strong> Directed Claude Code and Codex to find, fix and
-cross-check three bugs in olkcli, an open-source Outlook command-line
-tool. The maintainer merged all three pull requests on September 27,
-2026, about 90 minutes after submission, with no changes requested.
-<ul>
-<li>Each AI live-tested the olkcli mail fixes. The merge came ten days
-after my first AI-built app, on September 17, 2026.</li>
-</ul></li>
+<li><strong>Open-source fixes merged by an outside project (September 2026).</strong> Directed Claude Code and Codex to find, fix and cross-check three bugs in olkcli, an open-source Outlook command-line tool, and each AI live-tested the mail fixes. The maintainer merged all three pull requests on September 27, 2026, about 90 minutes after submission, with no changes requested. The merge came ten days after my first AI-built app, on September 17, 2026.</li>
 <li><strong>Custom AI skills for Claude and Codex.</strong> Direct Claude
 and Codex to build and refine custom AI skills, including career
 research and application preparation, accessible game development,
 board meeting documentation and auction donation processing. Define the
 workflow, supply context and constraints, review results and refine the
-instructions.
-<ul>
-<li>Taught a co-op preschool board President, my spouse and friends to
+instructions.</li>
+<li><strong>Teaching AI skills.</strong> Taught a co-op preschool board President, my spouse and friends to
 build and use AI skills.</li>
-</ul></li>
 <li><strong>Accessible games for my mother (first AI-built app,
 September 17, 2026).</strong> Saw my mother struggle with the ads in a
 card game on her phone, asked AI to build the same type of game without
-ads, and had a working version in 4 hours.
-<ul>
-<li>Refined the card game’s design and game play by watching my mother
+ads, and had a working version in 4 hours.</li>
+<li><strong>Design refinement.</strong> Refined the card game’s design and game play by watching my mother
 struggle with tapping and holding a card and with her finger
 drifting.</li>
-<li>Tested the rules of the Hearts game I built for my mother with 5,000
+<li><strong>Game testing.</strong> Tested the rules of the Hearts game I built for my mother with 5,000
 simulated games. The word game I built for her has 1,000 word puzzles,
 and each one was checked.</li>
-</ul></li>
 <li><strong>Two AIs checking each other.</strong> Created a process in
 which Claude reviews the work of Codex and Codex reviews the work of
-Claude.
-<ul>
-<li>In September 2026, ran Claude Code, Codex and Antigravity as one
+Claude.</li>
+<li><strong>Three-AI team.</strong> In September 2026, ran Claude Code, Codex and Antigravity as one
 team, splitting work by strength and cost under a usage budget rule,
 with a second AI checking the first AI’s work.</li>
-</ul></li>
 <li><strong>Gmail cleanup for a family member (September 2026).</strong>
 Directed an AI agent to clean up a family member’s Gmail, moving 206,531
 emails (97%) to Trash and keeping 5,431. Set rules to protect family
@@ -163,13 +151,11 @@ instead of two hours.</p></li>
 imported items from dozens of retailers’ digital gift card emails into
 the school’s fundraising and auction portal: more than 100 items, each
 listing confirmed by two AIs working together with a final human
-approval.</p>
-<ul>
-<li>Changed the auction listing process on the board President’s
+approval.</p></li>
+<li><p><strong>Listing feedback.</strong> Changed the auction listing process on the board President’s
 feedback to make descriptions more enticing and to find the most
-engaging photo for each listing.</li>
-</ul></li>
-<li><p>Earlier served as Secretary of the board.</p></li>
+engaging photo for each listing.</p></li>
+<li><p><strong>Board Secretary.</strong> Earlier served as Secretary of the board.</p></li>
 </ul>
 <p><em>Time away from work, Apr 2024 - Present: a restructuring ended my
 role in April 2024; leaned in fully to time at home with my
@@ -177,107 +163,87 @@ toddler.</em></p>
 <h3>Learning and Development Strategy Lead, Wells Fargo <span
 class="dates">Feb 2022 - Apr 2024</span></h3>
 <ul>
-<li><p>Served as strategic advisor and operational lead to the Head of
+<li><p><strong>Advisor and acting chief of staff.</strong> Served as strategic advisor and operational lead to the Head of
 Corporate and Commercial Banking Learning and Development, and as acting
 chief of staff across the US, Canada, UK, Ireland, Hong Kong, Singapore,
 India and the Philippines.</p></li>
-<li><p>Turned executive decisions into project plans and reported on
+<li><p><strong>Weekly reporting cadence.</strong> Turned executive decisions into project plans and reported on
 them transparently. Created and enforced a weekly reporting cadence
 across all regions, gathered data from each of my leader’s direct
 reports in an approved format, and prepared the report that went to my
 leader’s superiors and stakeholders.</p></li>
-<li><p>Facilitated sessions to help senior leaders agree on the work;
+<li><p><strong>Decisions and follow-through.</strong> Facilitated sessions to help senior leaders agree on the work;
 clarified who owned it, documented leaders’ decisions and strengthened
 follow-through across complex initiatives.</p></li>
 <li><p><strong>Credit Management Training Program relaunch.</strong>
 Managed the relaunch of the Credit Management Training Program through
 three sponsor changes and multiple pivots. The program we designed went
-live as planned after I left, on time and within budget, in July 2024
-with an inaugural class of 24.</p>
-<ul>
-<li>Managed the project planning, status reporting, stakeholder
+live as planned, on time and within budget, in July 2024
+with an inaugural class of 24.</p></li>
+<li><p><strong>Relaunch project management.</strong> Managed the project planning, status reporting, stakeholder
 communications and HR escalation for the Credit Management Training
 Program relaunch. The HR sponsor changed 3 times in six months, and the
 design pivoted with each one: a 6-week residential onsite program, then
 online webinars, then one-week onsite events combined with online,
-self-paced learning.</li>
-</ul></li>
-<li><p><strong>India support-team cross-cultural program
-(2023).</strong> Supported the India Learning Lead and the United States
-Learning Leader on a program that trained over 700 people on the India
-team. The United States Investment Banking team’s satisfaction with the
-India team rose from 62% to 85%.</p>
-<ul>
-<li>Satisfaction was measured from feedback the United States
-Investment Banking deal team submitted after each deal, and the
-follow-up reporting was done within three months of the training being
-delivered in India.</li>
-</ul></li>
+self-paced learning.</p></li>
+<li><p><strong>India support-team cross-cultural program (2023).</strong> Supported the India Learning Lead and the United States Learning Leader on a program that trained over 700 people on the India team. The United States Investment Banking team&rsquo;s satisfaction with the India team rose from 62% to 85%, as measured from feedback the deal team submitted after each deal; the follow-up reporting was done within three months of the training being delivered in India.</p></li>
 </ul>
 <h3>Senior Program Lead, Talent and Learning Initiatives, Wells Fargo
 <span class="dates">Nov 2015 - Jan 2022</span></h3>
 <ul>
-<li><p>Managed five direct reports and led up to 12 people indirectly
+<li><p><strong>Direct reports.</strong> Managed five direct reports and led up to 12 people indirectly
 during peak program execution.</p></li>
 <li><p><strong>Chief Learning Officer’s weekly priorities meeting (2015
 - 2017).</strong> Facilitated 100+ sessions of 90 minutes each, over two
 years, where the Chief Learning Officer and her five direct reports set
-priorities across 1,000+ learning programs throughout the bank.</p>
-<ul>
-<li>In the Chief Learning Officer’s weekly priorities meeting, managed
+priorities across 1,000+ learning programs throughout the bank.</p></li>
+<li><p><strong>Running the meeting.</strong> In the Chief Learning Officer’s weekly priorities meeting, managed
 the agenda, helped incoming presenters prepare, redirected discussions
 that drifted from the prioritization criteria, summarized disagreements
 to help the leaders reach decisions, updated each activity’s priority
 live, captured notes and follow-ups, and closed each session with a
-recap.</li>
-<li>The Chief Learning Officer repeatedly said my involvement in her
+recap.</p></li>
+<li><p><strong>Chief Learning Officer feedback.</strong> The Chief Learning Officer repeatedly said my involvement in her
 weekly priorities meeting was critical to the department’s ability to
-make sound decisions.</li>
-<li>My work in the weekly priorities meeting led the Chief Learning
+make sound decisions.</p></li>
+<li><p><strong>New assignments.</strong> My work in the weekly priorities meeting led the Chief Learning
 Officer to send me to Executive Recruiting, Executive Coaching, Employee
 Relations and the enterprise Mentoring Program when HR leaders asked for
 help with technology and process problems. For those teams, agreed on a
-practical solution that met the need without increasing costs.</li>
-</ul></li>
+practical solution that met the need without increasing costs.</p></li>
 <li><p><strong>HR PMO prioritization tool (2018 - 2020).</strong>
 Volunteered by the Chief Learning Officer to rebuild the HR PMO’s
 prioritization process; built the online prioritization tool myself, and
-prioritizing the HR PMO portfolio went from a month to a week.</p>
-<ul>
-<li>Before the HR PMO prioritization tool, each group kept its own
+prioritizing the HR PMO portfolio went from a month to a week.</p></li>
+<li><p><strong>Before the tool.</strong> Before the HR PMO prioritization tool, each group kept its own
 spreadsheet of priorities and the loudest voice in the room would
 typically win. Made 900+ edits to the tool over two years to make it
-work for the HR PMO.</li>
-<li>More than 200 initiatives went through the HR PMO prioritization tool
+work for the HR PMO.</p></li>
+<li><p><strong>Initiatives tracked.</strong> More than 200 initiatives went through the HR PMO prioritization tool
 over two years ($100M in annual initiatives). They were only very large
 decisions that needed PMO funding or approval; business-as-usual work
-stayed inside HR’s departments.</li>
-<li>Handed the stable, working HR PMO prioritization proof of concept to
+stayed inside HR’s departments.</p></li>
+<li><p><strong>Handoff to IT.</strong> Handed the stable, working HR PMO prioritization proof of concept to
 IT with two years of success data. It helped IT define requirements
 during procurement of an enterprise PMO system, which IT then configured
-for the HR PMO in line with the tool.</li>
-</ul></li>
+for the HR PMO in line with the tool.</p></li>
 <li><p><strong>PeopleSoft-to-Workday cutover (2020).</strong> Built the
 online tracking system used for the 18-day cutover of in-flight
 requisitions. 50 recruiting analysts carried more than 20,000 in-flight
-requisitions across with 100% data integrity.</p>
-<ul>
-<li>The cutover tracking system helped keep hiring moving and helped
+requisitions across with 100% data integrity.</p></li>
+<li><p><strong>Hiring kept moving.</strong> The cutover tracking system helped keep hiring moving and helped
 avoid a paper-based fallback and extended vendor costs. Audit reviewed
 the cutover records several times and was satisfied with every
-round.</li>
-</ul></li>
+round.</p></li>
 <li><p><strong>Recruiting handoff tool for Global Talent Acquisition
 (2020).</strong> Built an online tool that let United States requisition
 owners and a team in the Philippines pass requisition work back and
 forth around the clock. Time-to-hire fell nearly 50% for the roles that
-used the tool, as measured by the recruiting team.</p>
-<ul>
-<li>The recruiting system allowed only one owner per requisition, and
+used the tool, as measured by the recruiting team.</p></li>
+<li><p><strong>Handoff backlog.</strong> The recruiting system allowed only one owner per requisition, and
 the handoff process was stood up to handle a large hiring backlog. The
 number of roles worked through the handoff tool doubled within 30 days
-of launch.</li>
-</ul></li>
+of launch.</p></li>
 <li><p><strong>Succession planning visualization (2018).</strong>
 Product owner for an executive data visualization project for succession
 planning covering nearly 3,000 leaders, with a peer building the
@@ -291,17 +257,15 @@ the existing reports preserved.</p></li>
 online tracking and reporting system for the Executive Coaching
 practice, which served more than 100 clients over two years. Before the
 system, the practice managed its clients through a manual email
-process.</p>
-<ul>
-<li>Built the Executive Coaching system’s forms, workflows and the
+process.</p></li>
+<li><p><strong>Forms and workflows.</strong> Built the Executive Coaching system’s forms, workflows and the
 messages sent at each stage, restricted access to the administration
-staff, and added Excel export at the client’s request.</li>
-<li>With the tracking system, the Executive Coaching practice could
+staff, and added Excel export at the client’s request.</p></li>
+<li><p><strong>Coaching reporting.</strong> With the tracking system, the Executive Coaching practice could
 readily report how many people were in each phase of coaching, how many
 engagements were completed that year and how many awaited a coach.
 Wrote the SOPs and taught the staff to use and maintain the system,
-which they used for the duration of the program.</li>
-</ul></li>
+which they used for the duration of the program.</p></li>
 <li><p><strong>Enterprise Mentoring Program (2018).</strong> Kept the
 enterprise Mentoring Program operating after HR Technology stopped
 supporting its matching tool and HR management had agreed to shut the
@@ -310,37 +274,31 @@ matching tool, which the program team ran for nearly two years, until
 funding came through for a permanent system.</p></li>
 <li><p><strong>Summer intern mentoring program (2018 - 2019).</strong>
 Co-built a mentoring program for Wells Fargo’s summer interns, two
-summers in a row: 1,000 interns across 8 cities.</p>
-<ul>
-<li>The goal was to ease the interns’ transition and build a peer
+summers in a row: 1,000 interns across 8 cities.</p></li>
+<li><p><strong>Program goal.</strong> The goal was to ease the interns’ transition and build a peer
 network across the country for interns in each major city. Ran the
 online part of the program: a website and LinkedIn group that welcomed
 new interns and helped them get to know the city they were moving
-to.</li>
-<li>Mentored junior colleagues who also wanted to help new interns get
-to know Wells Fargo and its many business areas.</li>
-</ul></li>
+to.</p></li>
+<li><p><strong>Peer mentoring.</strong> Mentored junior colleagues who also wanted to help new interns get
+to know Wells Fargo and its many business areas.</p></li>
 <li><p><strong>Employee Relations system (2017).</strong> Worked nights
 and weekends with the colleague who maintained the Employee Relations
 system to stabilize and improve it. The system had outgrown its platform
-and had only a live production environment.</p>
-<ul>
-<li>Reduced the system’s complexity and separated its processes so that
+and had only a live production environment.</p></li>
+<li><p><strong>Simpler processes.</strong> Reduced the system’s complexity and separated its processes so that
 one error did not trigger another. Coached the colleague who maintained
 it to engage senior stakeholders and helped her prepare the conversation
 with the Head of Human Resources, who moved the system to HR
-Technology.</li>
-</ul></li>
+Technology.</p></li>
 <li><p><strong>Recruiting microsites (2015).</strong> Built 100+
 recruiting and hiring-event microsites with vendor tools for the bank’s
 lending careers site, the first online information about the Commercial
-and Corporate Banking businesses for prospective applicants.</p>
-<ul>
-<li>Launched the microsites with review by each business division’s
+and Corporate Banking businesses for prospective applicants.</p></li>
+<li><p><strong>Division review.</strong> Launched the microsites with review by each business division’s
 communications team, Corporate Communications and Legal. Candidate
 feedback was 98% positive after I customized our candidate engagement
-and tracking microsite platform.</li>
-</ul></li>
+and tracking microsite platform.</p></li>
 <li><p><strong>Performance-review coaching (2021).</strong> Coached 200+
 managers on performance-review feedback after a new CEO insisted that
 the quality of performance reviews improve immediately. Reviews were
@@ -349,75 +307,69 @@ greatly improved the following year.</p></li>
 <h3>Lead Program Manager, Learning Technologies and Process Automation,
 Wells Fargo <span class="dates">Sep 2009 - Oct 2015</span></h3>
 <ul>
-<li><strong>Wholesale Analyst Tracking Tool.</strong> Product owner of
-the Wholesale Analyst Tracking Tool, the internal online system for
+<li><strong>Analyst Tracking Tool.</strong> Product owner of
+the Analyst Tracking Tool, the internal online system for
 tracking analysts in Wholesale Banking credit training programs. Raised
 adoption from 24% to 89% using Design Thinking and scaled the tool from
-20 to 1,700+ users.
-<ul>
-<li>Inherited the Wholesale Analyst Tracking Tool as an Access database,
+20 to 1,700+ users.</li>
+<li><strong>Web-based move.</strong> Inherited the Analyst Tracking Tool as an Access database,
 kept it running with queries, forms and reports, built the case for
 change with stakeholders over time, and moved it to a web-based tool
 with the IT team.</li>
-<li>The Wholesale Analyst Tracking Tool’s users grew from the training
+<li><strong>User growth.</strong> The Analyst Tracking Tool’s users grew from the training
 team, program managers and support staff to the managers, assistant
 managers and delegates for each analyst.</li>
-<li>Owned the Wholesale Analyst Tracking Tool’s roadmap of planned
+<li><strong>Roadmap and backlog.</strong> Owned the Analyst Tracking Tool’s roadmap of planned
 releases, and owned and prioritized its issue backlog for my entire Lead
 Program Manager role, 2009 to 2015.</li>
-<li>Wrote the Wholesale Analyst Tracking Tool’s requirements from
+<li><strong>Requirements.</strong> Wrote the Analyst Tracking Tool’s requirements from
 program directors’ needs and interviews with managers, worked with IT to
 keep them feasible within budget, wrote the test scripts, managed
 testing and oversaw QA and UAT. Used Agile methods, including
 prototyping and user testing.</li>
-<li>Directed a rebuild of over 80% of the Wholesale Analyst Tracking
+<li><strong>Rebuild.</strong> Directed a rebuild of over 80% of the Analyst Tracking
 Tool to make it easier to use, handle more day-to-day reporting and
 tracking, and clean up technical debt.</li>
-<li>Gave managers a single Wholesale Analyst Tracking Tool dashboard
+<li><strong>Manager dashboard.</strong> Gave managers a single Analyst Tracking Tool dashboard
 showing the progress of each analyst they managed, drawn from various HR
 and learning systems. Making the reports a direct-access dashboard cut
 regional program managers’ manual reporting time by 90%.</li>
-<li>Analyst on-time completion in the credit training programs the
-Wholesale Analyst Tracking Tool supported rose from 23% to 87%. The
+<li><strong>On-time completion.</strong> Analyst on-time completion in the credit training programs the
+Analyst Tracking Tool supported rose from 23% to 87%. The
 early talent programs grew from 200 analysts to 1,000+
 participants and 700 managers.</li>
-<li>Directed a nightly process that used the corporate directory feed to
-add and remove managers’ access to the Wholesale Analyst Tracking Tool
+<li><strong>Automated access.</strong> Directed a nightly process that used the corporate directory feed to
+add and remove managers’ access to the Analyst Tracking Tool
 automatically, and let a manager delegate dashboard access to a team
 lead whose dotted-line role the directory did not capture.</li>
-<li>Delivered the Wholesale Analyst Tracking Tool training and wrote the
+<li><strong>Training and SOPs.</strong> Delivered the Analyst Tracking Tool training and wrote the
 SOPs so the team could run the tool without me. It was used extensively
 for the duration of the program.</li>
-</ul></li>
 <li><strong>Sophomore Leaders Conference (2014 - 2016, continued
 into my next role).</strong> With my
 manager, built the Sophomore Leaders Conference in less than 100 days
 and ran it across four cities: a new program for sophomores from diverse
 ethnic and socioeconomic backgrounds, created to feed the summer
-internship program.
-<ul>
-<li>87% of Sophomore Leaders Conference applicants were diverse, and the
+internship program.</li>
+<li><strong>Applicant diversity.</strong> 87% of Sophomore Leaders Conference applicants were diverse, and the
 internship program went from under 1% diverse to over 23% diverse the
 following year.</li>
-</ul></li>
 </ul>
 <h3>Manager, Data Solutions and Learning Technology Innovation, Bank of
 America <span class="dates">Oct 2005 - Feb 2009</span></h3>
 <ul>
-<li><p>Managed a team of nine and a $2M budget. My team built and
+<li><p><strong>Team and budget.</strong> Managed a team of nine and a $2M budget. My team built and
 delivered all learning reporting in house.</p></li>
 <li><p><strong>Compliance and learning analytics reporting
 system.</strong> Product owner for the online compliance and learning
 analytics reporting system that replaced a legacy vendor system. User
 satisfaction rose from 22% to 87%, reporting run times fell 80%, and the
-system supported reporting for over 180,000 employees.</p>
-<ul>
-<li>Led a monthly call with more than 200 users of the reporting system,
+system supported reporting for over 180,000 employees.</p></li>
+<li><p><strong>Monthly user call.</strong> Led a monthly call with more than 200 users of the reporting system,
 who brought questions and suggestions and heard how the system was
 evolving. Ran a satisfaction survey inside the system; comments were
 overwhelmingly positive, and my responsiveness to users’ needs was the
-most frequently mentioned item.</li>
-</ul></li>
+most frequently mentioned item.</p></li>
 <li><p><strong>HR data warehouse.</strong> Managed the reporting team on
 Bank of America’s HR data warehouse and directed the build-out of reports and
 dashboards.</p></li>
@@ -428,14 +380,12 @@ of America <span class="dates">Sep 2001 - Sep 2005</span></h3>
 <li><p><strong>Compliance training reporting.</strong> Lead developer
 for compliance training reporting; worked on HR and compliance training
 reports used at the executive level. The reports were accurate and
-passed audit and compliance checks.</p>
-<ul>
-<li>The compliance training reports affected executive compensation,
+passed audit and compliance checks.</p></li>
+<li><p><strong>Executive compensation.</strong> The compliance training reports affected executive compensation,
 which was tied to a target of 100% completion of required compliance
 training such as the Code of Ethics. Because of the 100% target, small
 rounding errors, changes in reporting structure and employees on leave
-of absence could materially change the completion percentage.</li>
-</ul></li>
+of absence could materially change the completion percentage.</p></li>
 <li><p><strong>SQL development.</strong> Built queries, joins, views,
 temp tables, stored procedures, data transformations and data load
 processing in Oracle and SQL Server, in a system with 127 tables
@@ -455,17 +405,17 @@ by nearly 30%.</p></li>
 <h3>Solutions Analyst, SDLC and Training, Bank of America <span
 class="dates">Jul 1998 - Aug 2001</span></h3>
 <ul>
-<li>Worked on requirements documentation standards during the
+<li><strong>Documentation standards.</strong> Worked on requirements documentation standards during the
 NationsBank and Bank of America merger and on web-based software
 development lifecycle training.</li>
-<li>Selected for Bank of America’s Academy Program in 1998 and its
+<li><strong>Development programs.</strong> Selected for Bank of America’s Academy Program in 1998 and its
 Leadership Development and Technology Acceleration Program in
 2001.</li>
 </ul>
 <h3>Part-time Night Instructor, Central Piedmont Community College <span
 class="dates">Jan 2001 - Dec 2004</span></h3>
 <ul>
-<li>Taught Oracle database design, PL/SQL, internet fundamentals and
+<li><strong>Courses taught.</strong> Taught Oracle database design, PL/SQL, internet fundamentals and
 Microsoft Office to former military, early college students, and career
 switchers, concurrent with my Bank of America work.</li>
 </ul>
