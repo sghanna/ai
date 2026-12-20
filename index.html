@@ -39,11 +39,8 @@ main:focus { outline: none; }
 .defs { position: absolute; width: 0; height: 0; }
 
 /* Header and opening band */
-.nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 98px; }
-.brand { font-size: 24px; font-weight: 650; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
-.nav nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 16px; }
-.nav nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 400; }
-.nav nav a:hover { text-decoration: underline; }
+.nav { display: flex; align-items: center; min-height: 98px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 650; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
 .hero { position: relative; overflow: hidden; padding-block: 30px 76px; }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, rgba(185, 205, 245, .26) 1.5px, transparent 1.7px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(110deg, transparent 38%, black 100%); mask-image: linear-gradient(110deg, transparent 38%, black 100%); }
 .hero .wrap { position: relative; }
@@ -283,7 +280,6 @@ footer a { display: inline-block; padding-block: 4px; }
   .wrap { width: calc(100% - 64px); }
   .feature-row, .games-intro { gap: 36px; }
   .player { grid-template-columns: 133px 1fr; gap: 16px; }
-  .nav nav { gap: 22px; }
   .steps { padding: 24px; }
   .trio { gap: 20px; }
   .mv { padding: 20px; }
@@ -315,10 +311,8 @@ footer a { display: inline-block; padding-block: 4px; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   html { scroll-padding-top: 70px; }
-  .nav { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding-block: 18px 8px; min-height: 108px; }
+  .nav { min-height: 64px; }
   .brand { font-size: 22px; }
-  .nav nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; column-gap: 8px; font-size: 14px; }
-  .nav nav a { white-space: nowrap; }
   .hero { padding-block: 22px 52px; }
   .hero .eyebrow { letter-spacing: .9px; margin-bottom: 20px; }
   h1 { font-size: 43px; letter-spacing: -1.85px; line-height: 1.06; }
@@ -373,7 +367,6 @@ footer a { display: inline-block; padding-block: 4px; }
 }
 @media (max-width: 360px) {
   h1 { font-size: 37px; letter-spacing: -1.5px; }
-  .nav nav { font-size: 13.5px; column-gap: 4px; }
   .mv { padding: 20px; }
   .mv .big { font-size: 40px; }
   .mv .big.sm { font-size: 24px; }
@@ -429,7 +422,6 @@ footer a { display: inline-block; padding-block: 4px; }
   .reveal, .rise, .tally li { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
 @media (max-width: 379px) {
-  .nav nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 16px; }
   /* Narrow phones: 14px labels; on the narrowest screens the bar wraps instead of cutting off Contact. */
   .chapters .wrap { flex-wrap: wrap; column-gap: 8px; }
   .chapters a { font-size: 14px; }
@@ -443,7 +435,7 @@ footer a { display: inline-block; padding-block: 4px; }
 <pattern id="dot-before" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".36" fill="#9fb1c6"/></pattern>
 <pattern id="dot-after" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".36" fill="#b9cdf5"/></pattern>
 </defs></svg>
-<div class="dark"><header class="wrap nav"><a class="brand" href="#">Shawn Hanna</a><nav aria-label="Main"><a href="#career">Experience</a><a href="#work">AI projects</a><a href="#approach">How I work</a></nav></header></div>
+<div class="dark"><header class="wrap nav"><a class="brand" href="#">Shawn Hanna</a></header></div>
 <main id="main" tabindex="-1">
 
 <section class="hero dark watch"><div class="wrap hero-split">
